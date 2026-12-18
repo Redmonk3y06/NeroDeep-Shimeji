@@ -127,9 +127,9 @@
         <Action Name="ClimbCeiling" Type="Move" BorderType="Ceiling">
             <Animation>
                 <Pose Image="/roon_ceiling_walk1.png" ImageAnchor="64,0" ReverseImage="true" Velocity="-2,0" Duration="6"/>
+                <Pose Image="/roon_ceiling_stand.png" ImageAnchor="64,0" ReverseImage="true" Velocity="-2,0" Duration="6"/>
                 <Pose Image="/roon_ceiling_walk2.png" ImageAnchor="64,0" ReverseImage="true" Velocity="-2,0" Duration="6"/>
-                <Pose Image="/roon_ceiling_walk1.png" ImageAnchor="64,0" ReverseImage="true" Velocity="-2,0" Duration="6"/>
-                <Pose Image="/roon_ceiling_walk2.png" ImageAnchor="64,0" ReverseImage="true" Velocity="-2,0" Duration="6"/>
+                <Pose Image="/roon_ceiling_stand.png" ImageAnchor="64,0" ReverseImage="true" Velocity="-2,0" Duration="6"/>
             </Animation>
         </Action>
 
@@ -160,6 +160,12 @@
         <Action Name="GrabWall" Type="Stay" BorderType="Wall">
             <Animation>
                 <Pose Image="/roon_climb_looking_up.png" ImageAnchor="0,128" Velocity="0,0" Duration="250"/>
+            </Animation>
+        </Action>
+
+        <Action Name="LookDownFromWall" Type="Stay" BorderType="Wall">
+            <Animation>
+                <Pose Image="/roon_climb_down.png" ImageAnchor="0,128" Velocity="0,0" Duration="250"/>
             </Animation>
         </Action>
 
@@ -396,7 +402,11 @@
         </Action>
 
         <Action Name="HoldOntoWall" Type="Sequence" Loop="false">
-            <ActionReference Name="GrabWall" Duration="${500+Math.random()*1000}"/>
+            <ActionReference Name="GrabWall" Duration="${150+Math.random()*200}"/>
+        </Action>
+        <Action Name="LookDownOnWall" Type="Sequence" Loop="false">
+            <ActionReference Name="LookDownFromWall" Duration="${25+Math.random()*40}"/>
+            <ActionReference Name="GrabWall" Duration="15"/>
         </Action>
 
         <Action Name="FallFromWall" Type="Sequence" Loop="false">

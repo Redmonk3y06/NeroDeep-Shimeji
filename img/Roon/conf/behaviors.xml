@@ -83,6 +83,7 @@
         <!-- On the Wall -->
         <Condition Condition="#{mascot.environment.wall.isOn(mascot.anchor)}">
             <Behavior Name="HoldOntoWall" Frequency="100" Hidden="true"/>
+            <Behavior Name="LookDownOnWall" Frequency="25" Hidden="true"/>
             <Behavior Name="FallFromWall" Frequency="50" Condition="${!mascot.environment.floor.isOn(mascot.anchor)}"
                       Hidden="true"/>
         </Condition>
