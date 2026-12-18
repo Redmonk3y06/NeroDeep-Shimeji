@@ -86,11 +86,7 @@ public class RoonTrickshotMotion extends ActionBase {
             }
             case 3 -> {
                 anchor.setLocation(cursor);
-                final BufferedImage spin = source(3);
-                final double pivotX = spin.getWidth() * 103.0 / 128.0;
-                final double pivotY = spin.getHeight() * 103.0 / 128.0;
-                showRotated(3, 2 * Math.PI * phaseTick / TICKS_PER_ORBIT,
-                        pivotX, pivotY);
+                showRotated(3, 2 * Math.PI * phaseTick / TICKS_PER_ORBIT, 0, 0);
                 if (++phaseTick >= orbitTicks) advance();
             }
             default -> { }

@@ -860,7 +860,7 @@
             <Animation><Pose Image="/roon_impact1.png" ImageAnchor="64,128" Velocity="0,0" Duration="4"/></Animation>
             <Animation><Pose Image="/roon_fire_flight.png" ImageAnchor="64,64" Velocity="0,0" Duration="1"/></Animation>
             <Animation><Pose Image="/roon_mouse_catch.png" ImageAnchor="42,8" Velocity="0,0" Duration="1"/></Animation>
-            <Animation><Pose Image="/roon_mouse_spin.png" ImageAnchor="103,103" Velocity="0,0" Duration="1"/></Animation>
+            <Animation><Pose Image="/roon_mouse_spin.png" ImageAnchor="0,0" Velocity="0,0" Duration="1"/></Animation>
         </Action>
         <Action Name="RoonTrickshot" Type="Sequence" Loop="false">
             <ActionReference Name="RoonTrickshotMotion"/>
