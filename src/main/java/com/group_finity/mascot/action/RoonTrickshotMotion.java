@@ -86,7 +86,9 @@ public class RoonTrickshotMotion extends ActionBase {
             }
             case 3 -> {
                 anchor.setLocation(cursor);
-                showRotated(3, 2 * Math.PI * phaseTick / TICKS_PER_ORBIT, 0, 0);
+                final Point grabPoint = ImagePairs.get(pose(3).imageKey()).getImage(false).getCenter();
+                showRotated(3, 2 * Math.PI * phaseTick / TICKS_PER_ORBIT,
+                        grabPoint.x, grabPoint.y);
                 if (++phaseTick >= orbitTicks) advance();
             }
             default -> { }
