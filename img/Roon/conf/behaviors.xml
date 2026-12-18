@@ -37,6 +37,7 @@
         <Behavior Name="Divided" Frequency="0" Hidden="true"/>
         <Behavior Name="ClimbUp" Frequency="0"/>
         <Behavior Name="ClimbDown" Frequency="0"/>
+        <Behavior Name="Trickshot" Frequency="0"/>
 
         <!-- On the Floor -->
         <Condition Condition="#{mascot.environment.floor.isOn(mascot.anchor)}">

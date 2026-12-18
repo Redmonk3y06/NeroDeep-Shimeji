@@ -873,6 +873,15 @@
                 <ActionReference Name="GrabWall" Duration="100"/>
             </Action>
         </Action>
+        <Action Name="TrickshotWait" Type="Stay">
+            <Animation>
+                <Pose Image="/Roon_stand.png" ImageAnchor="64,128" Velocity="0,0" Duration="25"/>
+            </Animation>
+        </Action>
+        <Action Name="Trickshot" Type="Sequence" Loop="false">
+            <ActionReference Name="TrickshotWait" Duration="25"/>
+            <ActionReference Name="RoonTrickshot"/>
+        </Action>
 
         <Action Name="RoonGoToSleep" Type="Sequence" Loop="false">
             <ActionReference Name="RoonImatire" Duration="25"/>
