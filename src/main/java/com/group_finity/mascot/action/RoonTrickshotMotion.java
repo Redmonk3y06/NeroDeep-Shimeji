@@ -1,0 +1,137 @@
+package com.group_finity.mascot.action;
+
+import com.group_finity.mascot.Main;
+import com.group_finity.mascot.Mascot;
+import com.group_finity.mascot.animation.Animation;
+import com.group_finity.mascot.animation.Pose;
+import com.group_finity.mascot.image.ImagePairs;
+import com.group_finity.mascot.image.MascotImage;
+import com.group_finity.mascot.script.VariableException;
+import com.group_finity.mascot.script.VariableMap;
+
+import java.awt.Graphics2D;
+import java.awt.Point;
+import java.awt.RenderingHints;
+import java.awt.geom.AffineTransform;
+import java.awt.image.BufferedImage;
+import java.util.List;
+import java.util.ResourceBundle;
+import java.util.concurrent.ThreadLocalRandom;
+
+/** Roon's impact, cursor flight, catch, and orbit before his normal fall. */
+public class RoonTrickshotMotion extends ActionBase {
+    private static final int IMPACT_TICKS = 4;
+    private static final int CATCH_TICKS = 6;
+    private static final int TICKS_PER_ORBIT = 32;
+    private static final int MAX_FLIGHT_TICKS = 300;
+    private static final double FLIGHT_ART_ANGLE = -3 * Math.PI / 4;
+
+    private int phase;
+    private int phaseTick;
+    private int orbitTicks;
+    private double scaling;
+
+    public RoonTrickshotMotion(final String name, final ResourceBundle schema,
+                              final List<Animation> animations, final VariableMap context) {
+        super(name, schema, animations, context);
+    }
+
+    @Override
+    public void init(final Mascot mascot) throws VariableException {
+        super.init(mascot);
+        phase = 0;
+        phaseTick = 0;
+        orbitTicks = TICKS_PER_ORBIT * ThreadLocalRandom.current().nextInt(1, 4);
+        scaling = Main.getInstance().getSettings().scaling;
+    }
+
+    @Override
+    public boolean hasNext() throws VariableException {
+        return phase < 4 && super.hasNext();
+    }
+
+    @Override
+    protected void tick() {
+        final Mascot mascot = getMascot();
+        final Point anchor = mascot.getAnchor();
+        final Point cursor = new Point(getEnvironment().getCursor().getX(),
+                getEnvironment().getCursor().getY());
+
+        switch (phase) {
+            case 0 -> {
+                pose(0).apply(mascot);
+                if (++phaseTick >= IMPACT_TICKS) advance();
+            }
+            case 1 -> {
+                final double dx = cursor.x - anchor.x;
+                final double dy = cursor.y - anchor.y;
+                final double distance = Math.hypot(dx, dy);
+                final double speed = Math.min(50 * scaling,
+                        Math.max(16 * scaling, distance * 0.18));
+                if (distance <= speed || phaseTick >= MAX_FLIGHT_TICKS) {
+                    anchor.setLocation(cursor);
+                    advance();
+                    showCatch(cursor);
+                } else {
+                    anchor.setLocation(anchor.x + (int) Math.round(dx * speed / distance),
+                            anchor.y + (int) Math.round(dy * speed / distance));
+                    showRotated(1, Math.atan2(dy, dx) - FLIGHT_ART_ANGLE,
+                            source(1).getWidth() / 2.0, source(1).getHeight() / 2.0);
+                    phaseTick++;
+                }
+            }
+            case 2 -> {
+                showCatch(cursor);
+                if (++phaseTick >= CATCH_TICKS) advance();
+            }
+            case 3 -> {
+                anchor.setLocation(cursor);
+                final BufferedImage spin = source(3);
+                final double pivotX = spin.getWidth() * 103.0 / 128.0;
+                final double pivotY = spin.getHeight() * 103.0 / 128.0;
+                showRotated(3, 2 * Math.PI * phaseTick / TICKS_PER_ORBIT,
+                        pivotX, pivotY);
+                if (++phaseTick >= orbitTicks) advance();
+            }
+            default -> { }
+        }
+    }
+
+    private void showCatch(final Point cursor) {
+        getMascot().getAnchor().setLocation(cursor);
+        getMascot().setImage(ImagePairs.get(pose(2).imageKey()).getImage(false));
+    }
+
+    private Pose pose(final int index) {
+        return getAnimations().get(index).getPoseAt(0);
+    }
+
+    private BufferedImage source(final int index) {
+        return ImagePairs.get(pose(index).imageKey()).getImage(false).getImage();
+    }
+
+    private void showRotated(final int index, final double angle,
+                             final double pivotX, final double pivotY) {
+        final BufferedImage image = source(index);
+        final int size = (int) Math.ceil(2 * Math.max(
+                Math.max(Math.hypot(pivotX, pivotY), Math.hypot(image.getWidth() - pivotX, pivotY)),
+                Math.max(Math.hypot(pivotX, image.getHeight() - pivotY),
+                        Math.hypot(image.getWidth() - pivotX, image.getHeight() - pivotY)))) + 4;
+        final int center = (size + 1) / 2;
+        final BufferedImage rotated = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+        final Graphics2D graphics = rotated.createGraphics();
+        graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+                RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
+        final AffineTransform placement = AffineTransform.getTranslateInstance(center - pivotX,
+                center - pivotY);
+        placement.rotate(angle, pivotX, pivotY);
+        graphics.drawImage(image, placement, null);
+        graphics.dispose();
+        getMascot().setImage(new MascotImage(rotated, new Point(center, center)));
+    }
+
+    private void advance() {
+        phase++;
+        phaseTick = 0;
+    }
+}

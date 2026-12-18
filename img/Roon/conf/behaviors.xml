@@ -94,6 +94,7 @@
 
         <!-- On Work Area Floor -->
         <Condition Condition="#{mascot.environment.workArea.bottomBorder.isOn(mascot.anchor)}">
+            <Behavior Name="RoonTrickshot" Frequency="12" Hidden="true"/>
             <Behavior Name="WalkAlongWorkAreaFloor" Frequency="100" Hidden="true"/>
             <Behavior Name="RunAlongWorkAreaFloor" Frequency="100" Hidden="true"/>
             <Behavior Name="CrawlAlongWorkAreaFloor" Frequency="10">

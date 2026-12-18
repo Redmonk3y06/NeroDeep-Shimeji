@@ -855,6 +855,25 @@
             <ActionReference Name="Impact"/>
         </Action>
 
+        <Action Name="RoonTrickshotMotion" Type="Embedded"
+                Class="com.group_finity.mascot.action.RoonTrickshotMotion">
+            <Animation><Pose Image="/roon_impact1.png" ImageAnchor="64,128" Velocity="0,0" Duration="4"/></Animation>
+            <Animation><Pose Image="/roon_fire_flight.png" ImageAnchor="64,64" Velocity="0,0" Duration="1"/></Animation>
+            <Animation><Pose Image="/roon_mouse_catch.png" ImageAnchor="42,8" Velocity="0,0" Duration="1"/></Animation>
+            <Animation><Pose Image="/roon_mouse_spin.png" ImageAnchor="103,103" Velocity="0,0" Duration="1"/></Animation>
+        </Action>
+        <Action Name="RoonTrickshot" Type="Sequence" Loop="false">
+            <ActionReference Name="RoonTrickshotMotion"/>
+            <ActionReference Name="Falling" InitialVX="-12" InitialVY="-14"/>
+            <Action Type="Select">
+                <Action Type="Sequence" Condition="${mascot.environment.floor.isOn(mascot.anchor)}">
+                    <ActionReference Name="Impact"/>
+                    <ActionReference Name="Stand" Duration="30"/>
+                </Action>
+                <ActionReference Name="GrabWall" Duration="100"/>
+            </Action>
+        </Action>
+
         <Action Name="RoonGoToSleep" Type="Sequence" Loop="false">
             <ActionReference Name="RoonImatire" Duration="25"/>
             <ActionReference Name="RoonSuperTire" Duration="25"/>
