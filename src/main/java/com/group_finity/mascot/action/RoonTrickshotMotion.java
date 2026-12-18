@@ -24,6 +24,7 @@ public class RoonTrickshotMotion extends ActionBase {
     private static final int CATCH_TICKS = 6;
     private static final int TICKS_PER_ORBIT = 32;
     private static final int MAX_FLIGHT_TICKS = 300;
+    private static final int GRAB_LEEWAY = 25;
     private static final double FLIGHT_ART_ANGLE = -3 * Math.PI / 4;
 
     private int phase;
@@ -68,10 +69,16 @@ public class RoonTrickshotMotion extends ActionBase {
                 final double distance = Math.hypot(dx, dy);
                 final double speed = Math.min(50 * scaling,
                         Math.max(16 * scaling, distance * 0.18));
-                if (distance <= speed || phaseTick >= MAX_FLIGHT_TICKS) {
-                    anchor.setLocation(cursor);
+                final double leeway = GRAB_LEEWAY * scaling;
+                if (distance <= leeway + speed || phaseTick >= MAX_FLIGHT_TICKS) {
+                    if (distance > 0) {
+                        anchor.setLocation(cursor.x - (int) Math.round(dx * leeway / distance),
+                                cursor.y - (int) Math.round(dy * leeway / distance));
+                    } else {
+                        anchor.setLocation(cursor.x, cursor.y - (int) Math.round(leeway));
+                    }
                     advance();
-                    showCatch(cursor);
+                    showCatch();
                 } else {
                     anchor.setLocation(anchor.x + (int) Math.round(dx * speed / distance),
                             anchor.y + (int) Math.round(dy * speed / distance));
@@ -81,7 +88,10 @@ public class RoonTrickshotMotion extends ActionBase {
                 }
             }
             case 2 -> {
-                showCatch(cursor);
+                final int remaining = CATCH_TICKS - phaseTick;
+                anchor.setLocation(anchor.x + (int) Math.round((cursor.x - anchor.x) / (double) remaining),
+                        anchor.y + (int) Math.round((cursor.y - anchor.y) / (double) remaining));
+                showCatch();
                 if (++phaseTick >= CATCH_TICKS) advance();
             }
             case 3 -> {
@@ -95,9 +105,9 @@ public class RoonTrickshotMotion extends ActionBase {
         }
     }
 
-    private void showCatch(final Point cursor) {
-        getMascot().getAnchor().setLocation(cursor);
-        getMascot().setImage(ImagePairs.get(pose(2).imageKey()).getImage(false));
+    private void showCatch() {
+        final Point grabPoint = ImagePairs.get(pose(2).imageKey()).getImage(false).getCenter();
+        showRotated(2, 0, grabPoint.x, grabPoint.y);
     }
 
     private Pose pose(final int index) {
