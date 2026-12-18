@@ -22,13 +22,16 @@ import java.util.concurrent.ThreadLocalRandom;
 public class RoonTrickshotMotion extends ActionBase {
     private static final int IMPACT_TICKS = 4;
     private static final int CATCH_TICKS = 6;
-    private static final int TICKS_PER_ORBIT = 32;
-    private static final int MAX_FLIGHT_TICKS = 300;
+    private static final int SPIN_RAMP_TICKS = 12;
+    private static final int MAX_FLIGHT_TICKS = 125;
+    private static final double START_SPIN_SPEED = 2 * Math.PI / 18;
+    private static final double FULL_SPIN_SPEED = 2 * Math.PI / 12;
     private static final double FLIGHT_ART_ANGLE = -3 * Math.PI / 4;
 
     private int phase;
     private int phaseTick;
-    private int orbitTicks;
+    private int spinCount;
+    private double spinAngle;
     private double scaling;
 
     public RoonTrickshotMotion(final String name, final ResourceBundle schema,
@@ -41,7 +44,8 @@ public class RoonTrickshotMotion extends ActionBase {
         super.init(mascot);
         phase = 0;
         phaseTick = 0;
-        orbitTicks = TICKS_PER_ORBIT * ThreadLocalRandom.current().nextInt(1, 4);
+        spinCount = ThreadLocalRandom.current().nextInt(1, 6);
+        spinAngle = 0;
         scaling = Main.getInstance().getSettings().scaling;
     }
 
@@ -51,7 +55,7 @@ public class RoonTrickshotMotion extends ActionBase {
     }
 
     @Override
-    protected void tick() {
+    protected void tick() throws LostGroundException {
         final Mascot mascot = getMascot();
         final Point anchor = mascot.getAnchor();
         final Point cursor = new Point(getEnvironment().getCursor().getX(),
@@ -71,10 +75,12 @@ public class RoonTrickshotMotion extends ActionBase {
                 final BufferedImage flight = source(1);
                 // The outstretched hand reaches the leading corner of the flight sprite.
                 final double leeway = Math.hypot(flight.getWidth() / 2.0, flight.getHeight() / 2.0);
-                if (distance <= leeway + speed || phaseTick >= MAX_FLIGHT_TICKS) {
+                if (distance <= leeway + speed) {
                     anchor.setLocation(cursor);
                     advance();
                     showCatch();
+                } else if (phaseTick >= MAX_FLIGHT_TICKS) {
+                    throw new LostGroundException("Roon could not catch the mouse");
                 } else {
                     anchor.setLocation(anchor.x + (int) Math.round(dx * speed / distance),
                             anchor.y + (int) Math.round(dy * speed / distance));
@@ -91,9 +97,11 @@ public class RoonTrickshotMotion extends ActionBase {
             case 3 -> {
                 anchor.setLocation(cursor);
                 final Point grabPoint = ImagePairs.get(pose(3).imageKey()).getImage(false).getCenter();
-                showRotated(3, 2 * Math.PI * phaseTick / TICKS_PER_ORBIT,
-                        grabPoint.x, grabPoint.y);
-                if (++phaseTick >= orbitTicks) advance();
+                showRotated(3, spinAngle, grabPoint.x, grabPoint.y);
+                final double ramp = Math.min(1.0, phaseTick / (double) SPIN_RAMP_TICKS);
+                spinAngle += START_SPIN_SPEED + (FULL_SPIN_SPEED - START_SPIN_SPEED) * ramp;
+                phaseTick++;
+                if (spinAngle >= 2 * Math.PI * spinCount) advance();
             }
             default -> { }
         }
