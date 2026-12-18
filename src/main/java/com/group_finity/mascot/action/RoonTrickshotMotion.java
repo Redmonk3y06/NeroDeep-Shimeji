@@ -72,10 +72,7 @@ public class RoonTrickshotMotion extends ActionBase {
                 // The outstretched hand reaches the leading corner of the flight sprite.
                 final double leeway = Math.hypot(flight.getWidth() / 2.0, flight.getHeight() / 2.0);
                 if (distance <= leeway + speed || phaseTick >= MAX_FLIGHT_TICKS) {
-                    if (distance > leeway) {
-                        anchor.setLocation(cursor.x - (int) Math.round(dx * leeway / distance),
-                                cursor.y - (int) Math.round(dy * leeway / distance));
-                    }
+                    anchor.setLocation(cursor);
                     advance();
                     showCatch();
                 } else {
@@ -87,9 +84,7 @@ public class RoonTrickshotMotion extends ActionBase {
                 }
             }
             case 2 -> {
-                final int remaining = CATCH_TICKS - phaseTick;
-                anchor.setLocation(anchor.x + (int) Math.round((cursor.x - anchor.x) / (double) remaining),
-                        anchor.y + (int) Math.round((cursor.y - anchor.y) / (double) remaining));
+                anchor.setLocation(cursor);
                 showCatch();
                 if (++phaseTick >= CATCH_TICKS) advance();
             }
