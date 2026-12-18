@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Mascot xmlns="http://www.group-finity.com/Mascot" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.group-finity.com/Mascot Mascot.xsd">
+    <Information>
+        <Name>Roon</Name>
+        <PreviewImage>Roon_stand.png</PreviewImage>
+    </Information>
+</Mascot>
