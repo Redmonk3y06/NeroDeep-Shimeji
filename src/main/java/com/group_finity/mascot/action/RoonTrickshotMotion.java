@@ -24,7 +24,6 @@ public class RoonTrickshotMotion extends ActionBase {
     private static final int CATCH_TICKS = 6;
     private static final int TICKS_PER_ORBIT = 32;
     private static final int MAX_FLIGHT_TICKS = 300;
-    private static final int GRAB_LEEWAY = 25;
     private static final double FLIGHT_ART_ANGLE = -3 * Math.PI / 4;
 
     private int phase;
@@ -69,13 +68,13 @@ public class RoonTrickshotMotion extends ActionBase {
                 final double distance = Math.hypot(dx, dy);
                 final double speed = Math.min(50 * scaling,
                         Math.max(16 * scaling, distance * 0.18));
-                final double leeway = GRAB_LEEWAY * scaling;
+                final BufferedImage flight = source(1);
+                // The outstretched hand reaches the leading corner of the flight sprite.
+                final double leeway = Math.hypot(flight.getWidth() / 2.0, flight.getHeight() / 2.0);
                 if (distance <= leeway + speed || phaseTick >= MAX_FLIGHT_TICKS) {
-                    if (distance > 0) {
+                    if (distance > leeway) {
                         anchor.setLocation(cursor.x - (int) Math.round(dx * leeway / distance),
                                 cursor.y - (int) Math.round(dy * leeway / distance));
-                    } else {
-                        anchor.setLocation(cursor.x, cursor.y - (int) Math.round(leeway));
                     }
                     advance();
                     showCatch();
@@ -83,7 +82,7 @@ public class RoonTrickshotMotion extends ActionBase {
                     anchor.setLocation(anchor.x + (int) Math.round(dx * speed / distance),
                             anchor.y + (int) Math.round(dy * speed / distance));
                     showRotated(1, Math.atan2(dy, dx) - FLIGHT_ART_ANGLE,
-                            source(1).getWidth() / 2.0, source(1).getHeight() / 2.0);
+                            flight.getWidth() / 2.0, flight.getHeight() / 2.0);
                     phaseTick++;
                 }
             }
