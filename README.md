@@ -1,40 +1,19 @@
 # NeroDeep Shimeji
 
-Roon is a desktop mascot that walks, climbs walls and ceilings, and can grab and spin around your cursor. This fork of
-Shimeji Desktop includes the Roon sprite pack and its custom behaviors alongside the original Shimeji mascots.
+NeroDeep Shimeji brings the characters of **Nero Deep** to your desktop, where they roam on their own. Roon is currently
+the only character you can spawn. He climbs walls and ceilings and can grab your cursor to spin around it.
+
+The project plans to include all 11 Nero Deep characters. Each will have distinct behaviors and habits that reflect
+their personality, along with interactions they can perform with other characters when they share the desktop.
 
 [Download from GitHub Releases](https://github.com/Redmonk3y06/NeroDeep-Shimeji/releases/latest). Under **Assets**, download
-`Shimeji-ee_<version>.zip`, extract it, and follow [How to Start](#how-to-start).
+`Shimeji-ee_<version>.zip`, extract it into a fresh folder, and follow [How to Start](#how-to-start).
 
 ## How to Start
 
 1. Install Java 25 or newer. On Windows, the extracted folder includes `Install-Java25.bat`, which installs Temurin using WinGet.
 2. Open `Shimeji-ee.exe` on Windows, or run `java -jar Shimeji-ee.jar` from the extracted folder on Windows, macOS, or Linux (X11).
-3. Select **Roon** in the image set chooser. Right-click Roon for mascot-specific actions or use the tray icon for app-wide controls.
-
-## Basic Configuration
-
-If you want multiple Shimeji types, you must have multiple image sets. Basically, you put different folders with the
-correct Shimeji images under the `img` directory.
-
-For example, if you want to add, say, a new Batman Shimeji:
-
-1. Create an `img/Batman` folder.
-2. You must have an image set that mimics the contents of `img/Shimeji`. Create and put new versions of `shime1.png` -
-   `shime46.png` (with Batman images, of course) in the `img/Batman` folder. The filenames must be the same as the
-   `img/Shimeji` files. Refer to `img/Shimeji` for the proper character positions.
-3. Start Shimeji-ee. Now Shimeji and Batman will drop. Right-click Batman to perform Batman specific options. Pressing
-   "Call Shimeji" in the tray icon menu will randomly create and add either Shimeji or Batman.
-
-When Shimeji-ee starts, one Shimeji for every image set in the `img` folder will be created. If you have too many image
-sets, a lot of your computer's memory will be used... so be careful.
-
-Shimeji-ee will ignore all the image sets that are in the `img/unused` folder, so you can hide image sets in there.
-There is also a tool, Image Set Chooser, that will let you select image sets at run time. It remembers previous options
-via the `conf/settings.properties` file. Don't choose too many at once.
-
-For more information, read through the configuration files in `conf/`. Most options are somewhat complicated, but it's
-not too hard to limit the total number of Shimeji or to turn off certain behaviors (hint: set frequency to 0).
+3. Select **Roon** in the image set chooser to spawn him. Right-click Roon for his actions or use the tray icon for app-wide controls.
 
 ## Advanced Configuration
 
@@ -60,15 +39,8 @@ Each type of Shimeji is configured through:
 3. A behaviors file. Unless `img/[NAME]/conf/behaviors.xml` or `conf/[NAME]/behaviors.xml` exists, `conf/behaviors.xml`
    will be used.
 
-When Shimeji-ee starts, one Shimeji for every image set in the `img` folder will be created. If you have too many image
-sets, a lot of your computer's memory will be used... so be careful.
-
-Shimeji-ee will ignore all the image sets that are in the `img/unused` folder, so you can hide image sets in there.
-There is also a tool, Image Set Chooser, that will let you select image sets at run time. It remembers previous options
-via the `conf/settings.properties` file. Don't choose too many at once.
-
-The Image Set Chooser looks for the `shime1.png` image. If it's not found, no image set preview will be shown. Even if
-you're not using an image named `shime1.png` in your image set, you should include one for the Image Set Chooser's sake.
+The Image Set Chooser remembers your selection in `conf/settings.properties`. To set a character's preview image, use
+`PreviewImage` in the character's `conf/info.xml`. The chooser looks for `shime1.png` by default.
 
 Editing an existing configuration is fairly straightforward, but writing a brand-new configuration file is very
 time-consuming and requires a lot of trial and error. Hopefully someone will write a guide for it someday, but until
@@ -105,7 +77,7 @@ Install JDK 25 or newer and Maven, then run `mvn clean verify` from the reposito
 The distributable ZIP is written to `target/Shimeji-ee_<version>.zip`.
 On Windows, `./compile.ps1` is a PowerShell shortcut that skips tests.
 
-Pushing a Git tag that matches the Maven version, such as `v1.0.22`, builds the ZIP and publishes it to GitHub Releases.
+Pushing a Git tag that matches the Maven version builds the ZIP and publishes it to GitHub Releases.
 
 ## Credits and Licensing
 

@@ -304,6 +304,8 @@ public class Main {
     public void run() {
         // Load settings
         settings.load(SETTINGS_FILE);
+        settings.activeImageSets.removeIf(imageSet ->
+                imageSet.isBlank() || !Files.isDirectory(IMAGE_DIRECTORY.resolve(imageSet.trim())));
 
         // Add hook to save settings when the program shuts down
         Runtime.getRuntime().addShutdownHook(new Thread(() -> settings.save(SETTINGS_FILE)));
