@@ -33,6 +33,8 @@ lib/optional/license.txt
 /release/distrib/
 
 # Shimeji-specific
+/Roon/
+/Roon2/
 conf/settings.properties
 **/*.log
 **/*.log.lck

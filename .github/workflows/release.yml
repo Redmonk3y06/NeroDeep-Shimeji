@@ -1,0 +1,59 @@
+name: Publish a tagged release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build the distribution ZIP
+        run: mvn --batch-mode clean verify
+
+      - name: Check that the ZIP version matches the tag
+        id: package
+        run: |
+          zip="target/Shimeji-ee_${GITHUB_REF_NAME#v}.zip"
+          test -s "$zip"
+          echo "path=$zip" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: distribution
+          path: ${{ steps.package.outputs.path }}
+          if-no-files-found: error
+          retention-days: 1
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: distribution
+          path: distribution
+
+      - name: Publish the ZIP to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          zip="distribution/Shimeji-ee_${GITHUB_REF_NAME#v}.zip"
+          gh release create "$GITHUB_REF_NAME" "$zip" --verify-tag --generate-notes

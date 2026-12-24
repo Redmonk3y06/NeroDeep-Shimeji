@@ -1,78 +1,16 @@
-# Fork notes
+# NeroDeep Shimeji
 
-This is a fork of [Kilkakon's fork](https://kilkakon.com/shimeji/) of
-[Shimeji-ee](https://code.google.com/archive/p/shimeji-ee/) that updates the runtime from JRE 6 to JDK 25.
-It also contains:
+Roon is a desktop mascot that walks, climbs walls and ceilings, and can grab and spin around your cursor. This fork of
+Shimeji Desktop includes the Roon sprite pack and its custom behaviors alongside the original Shimeji mascots.
 
-* Bug fixes
-* More detailed log messages
-* Fixes in the default mascot action/behavior XML files
-* More documentation (including comments and documentation from the original Shimeji, now translated through a better
-  Google Translate than before)
-* Updated dependencies
-* Formatting fixes
-* Proper DPI scaling
-* and a lot more that I don't have the energy to list.
-
-I have also switched the project from Ant to Maven, and ported the `launch4j.xml` file from the original Shimeji to the
-Launch4j Maven Plugin.
-
-It also contains Linux support based on code from [asdfman's linux-shimeji](https://github.com/asdfman/linux-shimeji),
-macOS support based on code from [nonowarn's shimeji4mac](https://github.com/nonowarn/shimeji4mac), and some inspiration
-from [LavenderSnek's ShimejiEE-cross-platform](https://github.com/LavenderSnek/ShimejiEE-cross-platform).
-
-The rest of this file is the original README, albeit ported to Markdown and with slightly more up-to-date information.
-
-# Shimeji-ee: Shimeji English Enhanced
-
-Shimeji-ee is a desktop mascot for Windows, macOS, and Linux that freely wanders and plays around the screen. The mascot
-is very configurable; its actions are defined through XML and its animations/images can be (painstakingly) customized.
-Shimeji was originally created by Yuki Yamada of
-[Group Finity](https://web.archive.org/web/20160901003054/http://www.group-finity.com/Shimeji/). This branch of the
-original Shimeji project not only translates the program/source to English, but adds additional enhancements to
-Shimeji by Kilkakon and other members of the community.
-
-## Contents
-
-1. [Links](#links)
-2. [Requirements](#requirements)
-3. [How to Start](#how-to-start)
-4. [Basic Configuration](#basic-configuration)
-5. [Advanced Configuration](#advanced-configuration)
-6. [How to Quit](#how-to-quit)
-7. [How to Uninstall](#how-to-uninstall)
-8. [Licensing](#licensing)
-9. [Trouble Shooting](#trouble-shooting)
-
-## Links
-
-* [Kilkakon's Shimeji homepage](https://kilkakon.com/shimeji/)
-* [linux-shimeji repository](https://github.com/asdfman/linux-shimeji)
-* [shimeji4mac repository](https://github.com/nonowarn/shimeji4mac)
-* [ShimejiEE-cross-platform repository](https://github.com/LavenderSnek/ShimejiEE-cross-platform)
-* [Shimeji-ee homepage](https://code.google.com/archive/p/shimeji-ee/)
-* [Shimeji homepage (archive)](https://web.archive.org/web/20160901003054/http://www.group-finity.com/Shimeji/)
-* [Shimeji mirror download](https://www.vector.co.jp/soft/winnt/amuse/se476479.html)
-
-## Requirements
-
-* Windows Vista or newer / macOS / Linux (X11)
-* Java 25 or newer. On Windows, run `Install-Java25.bat` if Java 25 is not installed.
+[Download from GitHub Releases](https://github.com/Redmonk3y06/NeroDeep-Shimeji/releases/latest). Under **Assets**, download
+`Shimeji-ee_<version>.zip`, extract it, and follow [How to Start](#how-to-start).
 
 ## How to Start
 
-1. Open the Shimeji-ee JAR file (`Shimeji-ee.jar`).
-    * On Windows, you can alternatively open `Shimeji-ee.exe`.
-    * On macOS/Linux, you can alternatively open `Shimeji-ee`.
-    * On Windows, run `Install-Java25.bat` first if Java 25 or newer is not installed.
-2. Right-click the tray icon for general options.
-3. Right-click a Shimeji for options relating to it.
-
-For a tutorial on how to get Shimeji running, watch [this video](https://www.youtube.com/watch?v=S7fPCGh5xxo).
-
-You can also watch the [FAQ](https://www.youtube.com/watch?v=A1y9C1Vbn6Q) if you encounter problems.
-
-You can also join Kilkakon's [Discord server](https://discord.gg/dcJGAn3).
+1. Install Java 25 or newer. On Windows, the extracted folder includes `Install-Java25.bat`, which installs Temurin using WinGet.
+2. Open `Shimeji-ee.exe` on Windows, or run `java -jar Shimeji-ee.jar` from the extracted folder on Windows, macOS, or Linux (X11).
+3. Select **Roon** in the image set chooser. Right-click Roon for mascot-specific actions or use the tray icon for app-wide controls.
 
 ## Basic Configuration
 
@@ -163,25 +101,27 @@ Delete the unzipped folder.
 
 ## Building
 
-On Windows, install JDK 25+ and Maven, then run `.\compile.ps1` from PowerShell. This creates the distributable files under `target/` and skips tests.
+Install JDK 25 or newer and Maven, then run `mvn clean verify` from the repository root.
+The distributable ZIP is written to `target/Shimeji-ee_<version>.zip`.
+On Windows, `./compile.ps1` is a PowerShell shortcut that skips tests.
 
-  1. Download the source code. This can be done by either downloading a ZIP file containing the source or using Git to
-   clone the repository to your computer. Both options are available through the green "Code" button at the top of the
-   GitHub page. Git is recommended if you plan to contribute changes to this repository.
-2. Install Java 25 or newer.
-3. Install [IntelliJ IDEA Community Edition](https://www.jetbrains.com/idea/download/).
-4. Open the source code directory in the IDE.
-5. Open the Maven tool window on the right side of the UI. The icon to open the window should look like an "m".
-6. Right-click the "Shimeji-ee" item and select "Run Maven build". This will build the project and output the files to
-   the `target/` directory. The distributable file should be a ZIP file named `Shimeji-ee_[version].zip`.
+Pushing a Git tag that matches the Maven version, such as `v1.0.22`, builds the ZIP and publishes it to GitHub Releases.
 
-## Licensing
+## Credits and Licensing
 
-Programmers may feel free to use the source. The Shimeji-ee source is under the New BSD license.
+NeroDeep Shimeji builds on DalekCraft2's [Shimeji Desktop](https://github.com/DalekCraft2/Shimeji-Desktop), which updates
+[Kilkakon's Shimeji-ee fork](https://kilkakon.com/shimeji/) to Java 25 and Maven. Yuki Yamada of Group Finity created the
+original [Shimeji](https://web.archive.org/web/20160901003054/http://www.group-finity.com/Shimeji/). The bundled Roon
+artwork is shared with the artist's permission.
 
-Shimeji by Yuki Yamada is licensed under the zlib/libpng license.
+Upstream cross-platform work includes [linux-shimeji](https://github.com/asdfman/linux-shimeji),
+[shimeji4mac](https://github.com/nonowarn/shimeji4mac), and
+[ShimejiEE-cross-platform](https://github.com/LavenderSnek/ShimejiEE-cross-platform).
 
-## Trouble Shooting
+Shimeji-ee source is licensed under the BSD license. The original Shimeji uses the zlib/libpng license.
+See [LICENSE.txt](LICENSE.txt) for the original notices.
+
+## Troubleshooting
 
 For a tutorial on how to get Shimeji running, watch [this video](https://www.youtube.com/watch?v=S7fPCGh5xxo).
 
@@ -197,7 +137,6 @@ If the Shimeji-ee icon appears, but no Shimeji appear:
 1. Make sure you have the newest version of Shimeji-ee.
 2. Make sure you only have image set folders in your `img` directory.
 3. Make sure you have Java 25 or newer on your system.
-4. If you're somewhat computer savvy, you can try running Shimeji-ee from the command line. Navigate to the Shimeji-ee
-   directory and run this command: `"C:\Program Files\Java\jdk-25\bin\java" -jar Shimeji-ee.jar`
-5. Try checking the log (`ShimejieeLogX.log`) for errors. If you find a bug (which is very likely), report it on
-   Kilkakon's Discord server.
+4. From the extracted folder, run `java -jar Shimeji-ee.jar` to see startup messages in the terminal.
+5. Check `ShimejieeLog0.log` for errors. Report issues with this fork on
+   [GitHub Issues](https://github.com/Redmonk3y06/NeroDeep-Shimeji/issues).
