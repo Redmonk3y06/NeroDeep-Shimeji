@@ -1,9 +1,12 @@
-name: Publish a tagged release
+name: Build and release
 
 on:
   push:
+    branches:
+      - '**'
     tags:
       - 'v*'
+  pull_request:
 
 permissions:
   contents: read
@@ -25,14 +28,38 @@ jobs:
       - name: Build the distribution ZIP
         run: mvn --batch-mode clean verify
 
-      - name: Check that the ZIP version matches the tag
+      - name: Verify the distribution ZIP
         id: package
         run: |
-          zip="target/Shimeji-ee_${GITHUB_REF_NAME#v}.zip"
-          test -s "$zip"
+          shopt -s nullglob
+          archives=(target/Shimeji-ee_*.zip)
+          if (( ${#archives[@]} != 1 )); then
+            echo 'Expected exactly one distribution ZIP in target/.' >&2
+            exit 1
+          fi
+
+          zip="${archives[0]}"
+          if [[ "$GITHUB_REF_TYPE" == tag && "${zip##*/}" != "Shimeji-ee_${GITHUB_REF_NAME#v}.zip" ]]; then
+            echo "Distribution ZIP does not match release tag $GITHUB_REF_NAME." >&2
+            exit 1
+          fi
+
+          unzip -tq "$zip"
+          entries=$(unzip -Z1 "$zip")
+          for entry in Shimeji-ee.jar Shimeji-ee.exe LICENSE.txt img/Roon/conf/actions.xml; do
+            if ! grep -Fxq "$entry" <<< "$entries"; then
+              echo "Missing ZIP entry: $entry" >&2
+              exit 1
+            fi
+          done
+          if grep -Eq '^(Roon2?/|target/|build/|conf/settings\.properties$)|\.log(\.lck)?$' <<< "$entries"; then
+            echo 'The distribution ZIP contains local files that cannot be published.' >&2
+            exit 1
+          fi
           echo "path=$zip" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v7
+        if: startsWith(github.ref, 'refs/tags/v')
         with:
           name: distribution
           path: ${{ steps.package.outputs.path }}
@@ -41,6 +68,7 @@ jobs:
 
   release:
     needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: write
